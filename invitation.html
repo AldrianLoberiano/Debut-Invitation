@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sofia's debut</title>
-<meta name="description" content="Details, motif, and countdown for Sofia's 18th birthday.">
+<title>Larra Joy's debut</title>
+<meta name="description" content="Details, motif, and countdown for Larra Joy's 18th birthday.">
 <meta name="theme-color" content="#F8E3EA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,12 +69,23 @@ body {
 
 .sheet {
   position: relative;
-  max-width: 560px;
+  max-width: 620px;
   margin: 0 auto;
-  padding: 56px clamp(26px, 7vw, 60px) 52px;
+  padding: 64px clamp(26px, 7vw, 68px) 58px;
   text-align: center;
+  overflow: hidden;
+  border-radius: 28px;
   background: var(--grain), var(--pearl);
-  box-shadow: 0 30px 60px -36px rgba(75, 59, 74, .45);
+  box-shadow: 0 38px 90px -42px rgba(75, 59, 74, .58);
+}
+
+.sheet::before {
+  z-index: 0;
+}
+
+.sheet > * {
+  position: relative;
+  z-index: 1;
 }
 
 .sheet::before,
@@ -87,11 +98,33 @@ body {
 
 .sheet::before {
   inset: 12px;
+  border-radius: 20px;
 }
 
 .sheet::after {
   inset: 17px;
+  border-radius: 16px;
   border-color: rgba(212, 135, 158, .2);
+}
+
+.hero {
+  position: relative;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 20px;
+  border: 1px solid rgba(212, 135, 158, .48);
+  border-radius: 50%;
+  font-family: var(--script);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--mauve);
+  background: rgba(255, 251, 252, .86);
+  box-shadow: 0 10px 24px -16px rgba(75, 59, 74, .7);
 }
 
 .arch {
@@ -117,8 +150,35 @@ body {
 }
 
 .portrait {
-  width: min(220px, 62%);
-  margin: 0 auto;
+  position: relative;
+  width: min(260px, 70%);
+  margin: 8px auto 0;
+}
+
+.portrait::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -12px;
+  border-radius: 999px 999px 12px 12px;
+  border: 1px solid rgba(160, 103, 138, .12);
+  background: radial-gradient(circle at 50% 18%, rgba(217, 205, 236, .78), transparent 68%);
+}
+
+.portrait .shot {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 22px 34px -26px rgba(75, 59, 74, .88);
+}
+
+.portrait .shot img {
+  filter: saturate(.92) contrast(1.03);
+  transition: transform .6s ease, filter .6s ease;
+}
+
+.portrait:hover .shot img {
+  transform: scale(1.025);
+  filter: saturate(1) contrast(1.05);
 }
 
 .lead {
@@ -127,6 +187,7 @@ body {
   font-style: italic;
   line-height: 1.5;
   color: var(--plum-soft);
+  letter-spacing: .02em;
 }
 
 .name {
@@ -136,6 +197,17 @@ body {
   font-weight: 400;
   line-height: 1.2;
   color: var(--mauve);
+  letter-spacing: .01em;
+  text-shadow: 0 8px 24px rgba(160, 103, 138, .12);
+}
+
+.name::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 8px auto 0;
+  background: linear-gradient(90deg, transparent, var(--rose), transparent);
 }
 
 .occasion {
@@ -143,6 +215,31 @@ body {
   font-size: 20px;
   font-weight: 500;
   letter-spacing: .05em;
+}
+
+.date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 8px 16px;
+  border: 1px solid rgba(212, 135, 158, .32);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--mauve);
+  background: rgba(248, 227, 234, .42);
+}
+
+.date-chip::before,
+.date-chip::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  rotate: 45deg;
+  border: 1px solid var(--rose);
 }
 
 .message {
@@ -201,10 +298,22 @@ body {
   justify-items: center;
   align-content: start;
   gap: 14px;
+  min-width: 0;
+  min-height: 146px;
+  padding: 22px 12px 18px;
+  border: 1px solid rgba(212, 135, 158, .24);
+  border-radius: 20px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, .86), rgba(252, 242, 245, .66)),
+    var(--pearl);
+  box-shadow: 0 14px 30px -28px rgba(75, 59, 74, .72);
 }
 
 .details .venue {
   grid-column: 1 / -1;
+  max-width: 360px;
+  width: 100%;
+  justify-self: center;
 }
 
 .details p {
@@ -340,7 +449,10 @@ body {
   gap: 8px;
   max-width: 380px;
   margin: 26px auto 0;
-  padding: 0;
+  padding: 18px 12px 14px;
+  border: 1px solid rgba(212, 135, 158, .16);
+  border-radius: 22px;
+  background: rgba(255, 251, 252, .58);
   list-style: none;
 }
 
@@ -349,6 +461,7 @@ body {
   justify-items: center;
   align-content: start;
   gap: 12px;
+  min-width: 0;
 }
 
 .swatch {
@@ -371,10 +484,12 @@ body {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: end;
   gap: clamp(8px, 3vw, 16px);
+  padding: 12px 0 8px;
 }
 
 .gallery .arch {
-  padding: 5px;
+  padding: 4px;
+  box-shadow: 0 16px 24px -22px rgba(75, 59, 74, .7);
 }
 
 .gallery .arch:nth-child(2) {
@@ -386,6 +501,10 @@ body {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   max-width: 400px;
   margin: 24px auto 0;
+  padding: 18px 8px;
+  border: 1px solid rgba(212, 135, 158, .22);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255, 251, 252, .9), rgba(248, 227, 234, .38));
 }
 
 .unit {
@@ -416,6 +535,17 @@ body {
   line-height: 1.6;
 }
 
+.rsvp-panel {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 26px 24px 24px;
+  border: 1px solid rgba(212, 135, 158, .24);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(217, 205, 236, .32), transparent 150px),
+    rgba(255, 251, 252, .72);
+}
+
 .btn {
   display: inline-block;
   margin-top: 22px;
@@ -427,11 +557,15 @@ body {
   letter-spacing: .03em;
   color: var(--plum);
   text-decoration: none;
-  transition: background .2s ease;
+  background: rgba(248, 227, 234, .28);
+  box-shadow: 0 12px 24px -18px rgba(75, 59, 74, .7);
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 
 .btn:hover {
   background: var(--blush);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 26px -18px rgba(75, 59, 74, .72);
 }
 
 .btn:focus-visible,
@@ -461,6 +595,17 @@ body {
   font-size: 40px;
   line-height: 1.3;
   color: var(--mauve);
+}
+
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .75s ease, transform .75s ease;
+}
+
+.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .balloons {
@@ -545,11 +690,133 @@ body {
 
 @media (max-width: 420px) {
   body {
+    padding: 20px 8px 40px;
     font-size: 18px;
+  }
+
+  .sheet {
+    width: 100%;
+    padding: 40px 18px 36px;
+  }
+
+  .sheet::before {
+    inset: 7px;
+  }
+
+  .sheet::after {
+    inset: 11px;
+  }
+
+  .portrait {
+    width: min(210px, 72%);
+  }
+
+  .portrait::before {
+    inset: -8px;
+  }
+
+  .lead {
+    margin-top: 24px;
+    font-size: 16px;
+  }
+
+  .name {
+    font-size: clamp(48px, 17vw, 68px);
+  }
+
+  .occasion {
+    font-size: 17px;
+  }
+
+  .message {
+    font-size: 17px;
+  }
+
+  .flourish {
+    margin: 28px 0;
+  }
+
+  .flourish::before,
+  .flourish::after {
+    width: 42px;
   }
 
   .details {
     grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .details li {
+    gap: 10px;
+  }
+
+  .swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 8px;
+  }
+
+  .swatch {
+    width: 38px;
+    height: 38px;
+  }
+
+  .gallery {
+    gap: 7px;
+  }
+
+  .gallery .arch:nth-child(2) {
+    translate: 0 -10px;
+  }
+
+  .countdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+
+  .unit:nth-child(3) {
+    border-left: 0;
+  }
+
+  .unit-num {
+    font-size: clamp(32px, 12vw, 42px);
+  }
+
+  .rsvp-text {
+    max-width: 28ch;
+  }
+
+  .btn {
+    max-width: 100%;
+    padding-inline: 24px;
+  }
+
+  .sign-off {
+    margin-top: 36px;
+  }
+}
+
+@media (max-width: 340px) {
+  body {
+    padding-inline: 5px;
+  }
+
+  .sheet {
+    padding-inline: 14px;
+  }
+
+  .portrait {
+    width: min(190px, 76%);
+  }
+
+  .name {
+    font-size: 44px;
+  }
+
+  .map-link,
+  .rsvp-alt,
+  .sub,
+  .note {
+    overflow-wrap: anywhere;
   }
 }
 
@@ -567,21 +834,23 @@ body {
 </head>
 <body>
 <main class="sheet">
-  <figure class="arch portrait" id="portrait">
-  <div class="shot">
-    <img src="img/main.jpg" alt="Demo top photo">
-  </div>
-</figure>
-  <header>
+  <header class="hero reveal">
+    <span class="monogram" aria-hidden="true">LJ</span>
+    <figure class="arch portrait" id="portrait">
+      <div class="shot">
+        <img src="img/main.png" alt="Portrait of Larra Joy">
+      </div>
+    </figure>
     <p class="lead">You are invited to celebrate the debut of</p>
     <h1 class="name" id="name"></h1>
     <p class="occasion">on her eighteenth birthday</p>
+    <p class="date-chip">November 14, 2026</p>
     <p class="message" id="message"></p>
   </header>
 
   <div class="flourish" aria-hidden="true"><span></span></div>
 
-  <ul class="details">
+  <ul class="details reveal">
     <li>
       <span class="i-cal" aria-hidden="true"></span>
       <p><span class="sr-only">Date: </span><strong id="date-text"></strong><span class="sub" id="year-text"></span></p>
@@ -603,7 +872,7 @@ body {
 
   <div class="flourish" aria-hidden="true"><span></span></div>
 
-  <section aria-labelledby="motif-title">
+  <section class="reveal" aria-labelledby="motif-title">
     <h2 class="h2" id="motif-title">Motif</h2>
     <p class="note">Please come in any of these colors.</p>
     <ul class="swatches" id="swatches"></ul>
@@ -611,11 +880,11 @@ body {
 
   <div class="flourish" aria-hidden="true"><span></span></div>
 
-  <div class="gallery" id="gallery"></div>
+  <div class="gallery reveal" id="gallery"></div>
 
   <div class="flourish" aria-hidden="true"><span></span></div>
 
-  <section aria-labelledby="count-title">
+  <section class="reveal" aria-labelledby="count-title">
     <h2 class="h2" id="count-title">Counting down to the night</h2>
     <div class="countdown" id="countdown" role="timer">
       <div class="unit"><span class="unit-num" id="cd-days">00</span><span class="unit-label" id="cd-days-label">days</span></div>
@@ -627,7 +896,7 @@ body {
 
   <div class="flourish" aria-hidden="true"><span></span></div>
 
-  <section>
+  <section class="rsvp-panel reveal">
     <p class="rsvp-text" id="rsvp-text"></p>
     <a class="btn" id="rsvp-link" href="#">RSVP by text</a>
     <p class="rsvp-alt" id="rsvp-alt"></p>
@@ -643,8 +912,8 @@ body {
 <script>
 // Edit these for each client's debut
 const debut = {
-  name: "Sofia Mae",
-  firstName: "Sofia",
+  name: "Larra Joy",
+  firstName: "Larra",
   message: "Dinner, dancing, and the eighteen roses. We would love to spend this night with you.",
   start: "2026-11-14T18:00:00+08:00",
   end: "2026-11-14T22:00:00+08:00",
@@ -655,11 +924,11 @@ const debut = {
   rsvpBy: "2026-10-31T23:59:00+08:00",
   host: "Tita Liza",
   phone: "0918 555 0187",
-  portrait: { src: "photos/portrait.jpg", alt: "Portrait of Sofia" },
+  portrait: { src: "photos/portrait.png", alt: "Portrait of Larra Joy" },
   gallery: [
-    { src: "img/img1.jpg", alt: "Sofia as a little girl" },
-    { src: "img/img2.jpg", alt: "Sofia with her family" },
-    { src: "img/img3.jpg", alt: "Sofia with her friends" }
+    { src: "img/img1.png", alt: "Larra Joy as a little girl" },
+    { src: "img/img2.png", alt: "Larra Joy with her family" },
+    { src: "img/img3.png", alt: "Larra Joy with her friends" }
   ],
   motif: [
     { name: "Blush pink", hex: "#F2C4D0" },
@@ -898,6 +1167,21 @@ function celebrate() {
 renderDetails();
 startCountdown();
 sizeCanvas();
+
+document.documentElement.classList.add("reveal-ready");
+const revealItems = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && !reduceMotion) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  revealItems.forEach((item) => revealObserver.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add("is-visible"));
+}
 
 window.addEventListener("resize", sizeCanvas);
 window.addEventListener("load", () => setTimeout(celebrate, 300));
