@@ -535,6 +535,36 @@ body {
   line-height: 1.6;
 }
 
+.music-control {
+  position: fixed;
+  z-index: 90;
+  right: 18px;
+  bottom: 18px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rose);
+  border-radius: 50%;
+  font-family: inherit;
+  font-size: 21px;
+  color: var(--plum);
+  background: rgba(255, 251, 252, .94);
+  box-shadow: 0 14px 28px -16px rgba(75, 59, 74, .76);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.music-control:hover {
+  background: var(--blush);
+  transform: translateY(-1px);
+}
+
+.music-control:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+}
+
 .rsvp-panel {
   max-width: 420px;
   margin: 0 auto;
@@ -559,6 +589,8 @@ body {
   text-decoration: none;
   background: rgba(248, 227, 234, .28);
   box-shadow: 0 12px 24px -18px rgba(75, 59, 74, .7);
+  font-family: inherit;
+  cursor: pointer;
   transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 
@@ -578,6 +610,120 @@ body {
   margin-top: 16px;
   font-size: 17px;
   color: var(--plum-soft);
+}
+
+.rsvp-modal {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(75, 59, 74, .38);
+  backdrop-filter: blur(8px);
+}
+
+.rsvp-modal[hidden] {
+  display: none;
+}
+
+.rsvp-card {
+  position: relative;
+  width: min(420px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 32px 26px 26px;
+  border: 1px solid rgba(212, 135, 158, .42);
+  border-radius: 24px;
+  background: var(--grain), var(--pearl);
+  box-shadow: 0 30px 70px -28px rgba(75, 59, 74, .62);
+  text-align: left;
+}
+
+.rsvp-card h2 {
+  margin-bottom: 6px;
+  font-family: var(--script);
+  font-size: 42px;
+  font-weight: 400;
+  color: var(--mauve);
+  text-align: center;
+}
+
+.rsvp-card .rsvp-subtitle {
+  margin-bottom: 22px;
+  color: var(--plum-soft);
+  text-align: center;
+}
+
+.rsvp-close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--pearl);
+  color: var(--plum);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rsvp-form {
+  display: grid;
+  gap: 16px;
+}
+
+.rsvp-form label {
+  display: grid;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+  width: 100%;
+  border: 1px solid rgba(160, 103, 138, .28);
+  border-radius: 12px;
+  padding: 11px 12px;
+  background: rgba(255, 255, 255, .76);
+  color: var(--plum);
+  font: inherit;
+}
+
+.rsvp-form textarea {
+  min-height: 78px;
+  resize: vertical;
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus {
+  outline: 2px solid rgba(212, 135, 158, .32);
+  border-color: var(--rose);
+}
+
+.rsvp-submit {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.rsvp-status {
+  min-height: 0;
+  margin: 2px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--plum-soft);
+  background: rgba(248, 227, 234, .52);
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.rsvp-status:empty {
+  display: none;
 }
 
 .nowrap {
@@ -898,6 +1044,7 @@ body {
 
   <section class="rsvp-panel reveal">
     <p class="rsvp-text" id="rsvp-text"></p>
+    <button class="btn" id="rsvp-open" type="button">Submit RSVP</button>
     <a class="btn" id="rsvp-link" href="#">RSVP by text</a>
     <p class="rsvp-alt" id="rsvp-alt"></p>
   </section>
@@ -906,10 +1053,72 @@ body {
   <p class="signature" id="signature"></p>
 </main>
 
+<div class="rsvp-modal" id="rsvp-modal" hidden>
+  <div class="rsvp-card" role="dialog" aria-modal="true" aria-labelledby="rsvp-title">
+    <button class="rsvp-close" id="rsvp-close" type="button" aria-label="Close RSVP form">&times;</button>
+    <h2 id="rsvp-title">RSVP</h2>
+    <p class="rsvp-subtitle">Please let us know if you can join us.</p>
+    <form class="rsvp-form" id="rsvp-form">
+      <label>
+        Name
+        <input name="name" type="text" autocomplete="name" required>
+      </label>
+      <label>
+        Attendance
+        <select name="attendance" required>
+          <option value="" disabled selected>Select one</option>
+          <option value="Yes, attending">Yes, attending</option>
+          <option value="No, cannot attend">No, cannot attend</option>
+        </select>
+      </label>
+      <label>
+        Number of guests
+        <input name="guests" type="number" min="1" max="10" value="1" required>
+      </label>
+      <label>
+        Message <span aria-hidden="true">(optional)</span>
+        <textarea name="message" maxlength="500"></textarea>
+      </label>
+      <button class="btn rsvp-submit" id="rsvp-submit" type="submit">Send RSVP</button>
+      <p class="rsvp-status" id="rsvp-status" role="status"></p>
+    </form>
+  </div>
+</div>
+
 <div class="balloons" id="balloons" aria-hidden="true"></div>
 <canvas class="petals" id="petals" aria-hidden="true"></canvas>
+<audio id="debut-music" loop preload="metadata">
+  <source src="audio/debut-ave-maria.flac" type="audio/flac">
+</audio>
+<button class="music-control" id="music-control" type="button" aria-label="Play debut music" aria-pressed="false" title="Play debut music">&#9835;</button>
 
 <script>
+const debutMusic = document.getElementById("debut-music");
+const musicControl = document.getElementById("music-control");
+
+function setMusicButton(isPlaying) {
+  musicControl.setAttribute("aria-pressed", String(isPlaying));
+  musicControl.setAttribute("aria-label", isPlaying ? "Pause debut music" : "Play debut music");
+  musicControl.title = isPlaying ? "Pause debut music" : "Play debut music";
+  musicControl.textContent = isPlaying ? "Ⅱ" : "♪";
+}
+
+musicControl.addEventListener("click", async () => {
+  if (debutMusic.paused) {
+    try {
+      await debutMusic.play();
+      setMusicButton(true);
+    } catch (error) {
+      setMusicButton(false);
+    }
+  } else {
+    debutMusic.pause();
+    setMusicButton(false);
+  }
+});
+
+debutMusic.addEventListener("ended", () => setMusicButton(false));
+
 // Edit these for each client's debut
 const debut = {
   name: "Larra Joy",
@@ -919,11 +1128,12 @@ const debut = {
   end: "2026-11-14T22:00:00+08:00",
   timeZone: "Asia/Manila",
   attire: "Formal attire",
-  venue: "The Glasshouse at Villa Esperanza",
-  address: "Olongapo City, Zambales",
+  venue: "Batangas",
+  address: "Batangas, Philippines",
   rsvpBy: "2026-10-31T23:59:00+08:00",
-  host: "Tita Liza",
-  phone: "0918 555 0187",
+  host: "Tita Analyn",
+  phone: "0991 555 0187",
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbxqGIhFDjtYRtY4hsx3r_JP532TfkNwlEINQFEa6sxcwzARmZoAuArik2lnuQHI2YK2/exec",
   portrait: { src: "photos/portrait.png", alt: "Portrait of Larra Joy" },
   gallery: [
     { src: "img/img1.png", alt: "Larra Joy as a little girl" },
@@ -1017,6 +1227,76 @@ function renderDetails() {
   byId("rsvp-link").href = `sms:${digits}?&body=${encodeURIComponent(note)}`;
   byId("rsvp-alt").append(`You can also call ${debut.host} at `, phone, ".");
 }
+
+const rsvpModal = byId("rsvp-modal");
+const rsvpForm = byId("rsvp-form");
+const rsvpStatus = byId("rsvp-status");
+const rsvpSubmit = byId("rsvp-submit");
+
+function openRsvp() {
+  rsvpModal.hidden = false;
+  document.body.style.overflow = "hidden";
+  rsvpForm.elements.name.focus();
+}
+
+function closeRsvp() {
+  rsvpModal.hidden = true;
+  document.body.style.overflow = "";
+  byId("rsvp-open").focus();
+}
+
+byId("rsvp-open").addEventListener("click", openRsvp);
+byId("rsvp-close").addEventListener("click", closeRsvp);
+rsvpModal.addEventListener("click", (event) => {
+  if (event.target === rsvpModal) closeRsvp();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !rsvpModal.hidden) closeRsvp();
+});
+
+rsvpForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (!debut.rsvpEndpoint) {
+    rsvpStatus.textContent = "RSVP connection is not configured yet.";
+    return;
+  }
+
+  const formData = new FormData(rsvpForm);
+  const payload = {
+    timestamp: new Date().toISOString(),
+    name: String(formData.get("name") || "").trim(),
+    attendance: String(formData.get("attendance") || ""),
+    guests: Number(formData.get("guests") || 1),
+    message: String(formData.get("message") || "").trim()
+  };
+
+  rsvpSubmit.disabled = true;
+  rsvpSubmit.textContent = "Sending...";
+  rsvpStatus.textContent = "";
+
+  try {
+    const response = await fetch(debut.rsvpEndpoint, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    if (response.type === "opaque") {
+      rsvpStatus.textContent = "Thanks! Your RSVP request was sent. Contact Tita Analyn if you need confirmation.";
+    } else if (response.ok) {
+      rsvpStatus.textContent = "Thank you! Your RSVP has been sent.";
+      rsvpForm.reset();
+    } else {
+      throw new Error(`RSVP request failed with status ${response.status}.`);
+    }
+  } catch (error) {
+    rsvpStatus.textContent = "Unable to send. Please try again.";
+  } finally {
+    rsvpSubmit.disabled = false;
+    rsvpSubmit.textContent = "Send RSVP";
+  }
+});
 
 const countdownUnits = [
   { word: "day", size: 86400 },
