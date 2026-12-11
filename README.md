@@ -3,15 +3,15 @@ A digital invitation for an 18th birthday debut. Guests tap a ribbon-sealed card
 
 ## Run
 
-Open `invitation.html` directly in a web browser:
+Open `index.html` directly in a web browser:
 
 ```text
-Start-Process .\invitation.html
+Start-Process .\index.html  
 ```
 
-You can also double-click `invitation.html` in File Explorer. No Python or local server is required.
+You can also double-click `index.html` in File Explorer. No Python or local server is required.
 
 ## Debut music
 
 The invitation includes a public-domain violin and piano recording of Schubert's "Ave Maria."
-Tap the music note button in the lower-right corner of `invitation.html` to play or pause it.
+Tap the music note button in the lower-right corner of `index.html` to play or pause it.
