@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>You're invited to Sofia's debut</title>
-<meta name="description" content="Tap the card to open your invitation to Sofia's 18th birthday.">
-<meta property="og:title" content="You're invited to Sofia's debut">
+<title>You're invited to Larra Joy's debut</title>
+<meta name="description" content="Tap the card to open your invitation to Larra Joy's 18th birthday.">
+<meta property="og:title" content="You're invited to Larra Joy's debut">
 <meta property="og:description" content="Tap to open your invitation.">
 <meta name="theme-color" content="#F8E3EA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,6 +41,7 @@ html {
 body {
   min-height: 100vh;
   min-height: 100svh;
+  min-height: 100dvh;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -64,6 +65,20 @@ body.leaving {
   gap: 34px;
   padding: 24px 16px;
   perspective: 1600px;
+  isolation: isolate;
+}
+
+.stage::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: min(520px, 90vw);
+  height: min(520px, 90vw);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 251, 252, .82) 0 34%, rgba(255, 251, 252, .38) 35% 58%, transparent 59%);
+  filter: blur(.2px);
+  opacity: .82;
 }
 
 .card {
@@ -102,7 +117,7 @@ body.leaving {
 
 .inside {
   background: var(--grain), #FBEFF3;
-  box-shadow: 0 22px 40px -22px rgba(75, 59, 74, .45);
+  box-shadow: 0 26px 44px -24px rgba(75, 59, 74, .52);
 }
 
 .note {
@@ -183,7 +198,30 @@ body.leaving {
 
 .front {
   background: var(--grain), var(--pearl);
-  box-shadow: 0 22px 40px -22px rgba(75, 59, 74, .5);
+  box-shadow: 0 24px 42px -22px rgba(75, 59, 74, .58);
+}
+
+.front-ornament {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: calc(var(--w) * .5);
+  height: 1px;
+  translate: -50% 0;
+  background: linear-gradient(90deg, transparent, rgba(212, 135, 158, .48), transparent);
+}
+
+.front-ornament::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  translate: -50% -50%;
+  rotate: 45deg;
+  border: 1px solid var(--rose);
+  background: var(--pearl);
 }
 
 .front::before,
@@ -227,6 +265,8 @@ body.leaving {
   font-size: calc(var(--w) * .2);
   line-height: 1.25;
   color: var(--mauve);
+  letter-spacing: .01em;
+  text-shadow: 0 5px 18px rgba(160, 103, 138, .12);
 }
 
 .front-date {
@@ -325,8 +365,11 @@ body.leaving {
   border-radius: 999px;
   font-size: 18px;
   font-weight: 500;
-  background: rgba(255, 255, 255, .6);
-  transition: opacity .3s ease;
+  border: 1px solid rgba(212, 135, 158, .18);
+  background: rgba(255, 255, 255, .72);
+  box-shadow: 0 12px 26px -18px rgba(75, 59, 74, .68);
+  backdrop-filter: blur(8px);
+  transition: opacity .3s ease, transform .3s ease;
 }
 
 .hint-arrow {
@@ -340,6 +383,39 @@ body.leaving {
 
 body.opening .hint {
   opacity: 0;
+}
+
+@media (max-width: 420px) {
+  .stage {
+    gap: 24px;
+    padding: 16px 10px;
+  }
+
+  .card {
+    --w: min(82vw, 300px, 56vh);
+  }
+
+  .hint {
+    max-width: calc(100vw - 32px);
+    gap: 9px;
+    padding: 8px 14px;
+    font-size: 16px;
+    text-align: left;
+  }
+}
+
+@media (max-height: 540px) {
+  .stage {
+    gap: 14px;
+  }
+
+  .card {
+    --w: min(62vw, 240px, 68vh);
+  }
+
+  .hint {
+    font-size: 15px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -356,7 +432,7 @@ body.opening .hint {
 </head>
 <body>
 <main class="stage">
-  <button class="card" id="card" type="button" aria-label="Open Sofia's debut invitation">
+  <button class="card" id="card" type="button" aria-label="Open Larra Joy's debut invitation">
     <span class="inside" aria-hidden="true">
       <span class="note">
         <span class="note-text">You are invited</span>
@@ -367,7 +443,8 @@ body.opening .hint {
     <span class="cover" aria-hidden="true">
       <span class="face front">
         <span class="front-kicker">The debut of</span>
-        <span class="front-name">Sofia</span>
+        <span class="front-name">Larra Joy</span>
+        <span class="front-ornament" aria-hidden="true"></span>
         <span class="ribbon ribbon-left"></span>
         <span class="ribbon ribbon-right"></span>
         <span class="seal">18</span>
