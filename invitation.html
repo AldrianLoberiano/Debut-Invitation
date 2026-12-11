@@ -1045,7 +1045,6 @@ body {
   <section class="rsvp-panel reveal">
     <p class="rsvp-text" id="rsvp-text"></p>
     <button class="btn" id="rsvp-open" type="button">Submit RSVP</button>
-    <a class="btn" id="rsvp-link" href="#">RSVP by text</a>
     <p class="rsvp-alt" id="rsvp-alt"></p>
   </section>
 
@@ -1087,7 +1086,7 @@ body {
 
 <div class="balloons" id="balloons" aria-hidden="true"></div>
 <canvas class="petals" id="petals" aria-hidden="true"></canvas>
-<audio id="debut-music" loop preload="metadata">
+<audio id="debut-music" autoplay loop preload="metadata">
   <source src="audio/debut-ave-maria.flac" type="audio/flac">
 </audio>
 <button class="music-control" id="music-control" type="button" aria-label="Play debut music" aria-pressed="false" title="Play debut music">&#9835;</button>
@@ -1118,6 +1117,15 @@ musicControl.addEventListener("click", async () => {
 });
 
 debutMusic.addEventListener("ended", () => setMusicButton(false));
+
+debutMusic.play().then(() => {
+  setMusicButton(true);
+}).catch((error) => {
+  setMusicButton(false);
+  if (error.name !== "NotAllowedError") {
+    console.error("Debut music could not be played.", error);
+  }
+});
 
 // Edit these for each client's debut
 const debut = {
@@ -1216,16 +1224,14 @@ function renderDetails() {
     byId("swatches").append(item);
   });
 
-  const digits = debut.phone.replace(/\D/g, "");
-  const note = `Hi ${debut.host}! I'll be at ${debut.firstName}'s debut.`;
   const deadline = format(new Date(debut.rsvpBy), { month: "long", day: "numeric" });
-  const phone = document.createElement("span");
+  const phone = document.createElement("a");
   phone.className = "nowrap";
+  phone.href = `tel:${debut.phone.replace(/\D/g, "")}`;
   phone.textContent = debut.phone;
 
   byId("rsvp-text").textContent = `Kindly let us know if you can come by ${deadline}.`;
-  byId("rsvp-link").href = `sms:${digits}?&body=${encodeURIComponent(note)}`;
-  byId("rsvp-alt").append(`You can also call ${debut.host} at `, phone, ".");
+  byId("rsvp-alt").append(`You can call ${debut.host} at `, phone, ".");
 }
 
 const rsvpModal = byId("rsvp-modal");
