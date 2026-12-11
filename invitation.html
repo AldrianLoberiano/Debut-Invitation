@@ -606,12 +606,6 @@ body {
   outline-offset: 4px;
 }
 
-.rsvp-alt {
-  margin-top: 16px;
-  font-size: 17px;
-  color: var(--plum-soft);
-}
-
 .rsvp-modal {
   position: fixed;
   z-index: 100;
@@ -959,7 +953,6 @@ body {
   }
 
   .map-link,
-  .rsvp-alt,
   .sub,
   .note {
     overflow-wrap: anywhere;
@@ -1045,7 +1038,6 @@ body {
   <section class="rsvp-panel reveal">
     <p class="rsvp-text" id="rsvp-text"></p>
     <button class="btn" id="rsvp-open" type="button">Submit RSVP</button>
-    <p class="rsvp-alt" id="rsvp-alt"></p>
   </section>
 
   <p class="sign-off">With love,</p>
@@ -1139,8 +1131,6 @@ const debut = {
   venue: "Batangas",
   address: "Batangas, Philippines",
   rsvpBy: "2026-10-31T23:59:00+08:00",
-  host: "Tita Analyn",
-  phone: "0991 555 0187",
   rsvpEndpoint: "https://script.google.com/macros/s/AKfycbxqGIhFDjtYRtY4hsx3r_JP532TfkNwlEINQFEa6sxcwzARmZoAuArik2lnuQHI2YK2/exec",
   portrait: { src: "photos/portrait.png", alt: "Portrait of Larra Joy" },
   gallery: [
@@ -1225,13 +1215,7 @@ function renderDetails() {
   });
 
   const deadline = format(new Date(debut.rsvpBy), { month: "long", day: "numeric" });
-  const phone = document.createElement("a");
-  phone.className = "nowrap";
-  phone.href = `tel:${debut.phone.replace(/\D/g, "")}`;
-  phone.textContent = debut.phone;
-
   byId("rsvp-text").textContent = `Kindly let us know if you can come by ${deadline}.`;
-  byId("rsvp-alt").append(`You can call ${debut.host} at `, phone, ".");
 }
 
 const rsvpModal = byId("rsvp-modal");
@@ -1289,7 +1273,7 @@ rsvpForm.addEventListener("submit", async (event) => {
       body: JSON.stringify(payload)
     });
     if (response.type === "opaque") {
-      rsvpStatus.textContent = "Thanks! Your RSVP request was sent. Contact Tita Analyn if you need confirmation.";
+      rsvpStatus.textContent = "Thanks! Your RSVP request was sent.";
     } else if (response.ok) {
       rsvpStatus.textContent = "Thank you! Your RSVP has been sent.";
       rsvpForm.reset();
